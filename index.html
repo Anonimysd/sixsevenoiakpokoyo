@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KULTURNIY.VISUAL v18.0 — Код</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0d0b14;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: #1a1528;
+            border-radius: 20px;
+            border: 1px solid rgba(160, 80, 200, 0.15);
+            box-shadow: 0 0 60px rgba(160, 80, 200, 0.05);
+            overflow: hidden;
+            padding: 24px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header h1 {
+            color: #ffb3d9;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 span {
+            font-size: 24px;
+        }
+        .copy-btn {
+            background: rgba(160, 80, 200, 0.15);
+            border: none;
+            color: #d0bcd8;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(160, 80, 200, 0.08);
+        }
+        .copy-btn:hover {
+            background: rgba(160, 80, 200, 0.25);
+            transform: scale(1.02);
+        }
+        .copy-btn.copied {
+            background: rgba(60, 180, 100, 0.2);
+            border-color: rgba(60, 180, 100, 0.2);
+            color: #88ddbb;
+        }
+        .code-wrap {
+            background: #0f0c18;
+            border-radius: 14px;
+            border: 1px solid rgba(160, 80, 200, 0.06);
+            overflow: hidden;
+            position: relative;
+        }
+        .code-wrap .line-numbers {
+            display: none;
+        }
+        .code-wrap pre {
+            margin: 0;
+            padding: 20px 24px;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #d0c8d8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+        .code-wrap pre::-webkit-scrollbar {
+            width: 6px;
+        }
+        .code-wrap pre::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .code-wrap pre::-webkit-scrollbar-thumb {
+            background: rgba(160, 80, 200, 0.25);
+            border-radius: 10px;
+        }
+        .footer {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #6a5a7a;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .footer .info {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        .footer .info .dot {
+            color: #4a3a5a;
+        }
+        .badge {
+            background: rgba(160, 80, 200, 0.08);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #a080b0;
+        }
+        .badge.green {
+            color: #88ddbb;
+            background: rgba(60, 180, 100, 0.08);
+        }
+        .badge.pink {
+            color: #ffb3d9;
+            background: rgba(255, 180, 220, 0.06);
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 16px; }
+            .header h1 { font-size: 17px; }
+            .code-wrap pre { font-size: 11px; padding: 14px 16px; max-height: 400px; }
+            .copy-btn { padding: 8px 16px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- Заголовок -->
+    <div class="header">
+        <h1>
+            <span>🌸</span> KULTURNIY.VISUAL <span style="font-size:14px;color:#8877aa;font-weight:400;">v18.0</span>
+        </h1>
+        <button class="copy-btn" id="copyBtn">
+            <span>📋</span> Копировать код
+        </button>
+    </div>
+
+    <!-- Код -->
+    <div class="code-wrap">
+        <pre id="codeBlock">-- =====================================================
+-- KULTURNIY.VISUAL v18.0 — АБСОЛЮТНАЯ ВЕРСИЯ
+-- Скины на всё оружие в инвентаре
+-- МАКСИМАЛЬНЫЙ обход античита (невидимый)
+-- 30+ цветовых тем
+-- =====================================================
+
+if CLIENT then
+
+    -- =====================================================
+    -- БЛОК 0: АБСОЛЮТНЫЙ ОБХОД АНТИЧИТА (НЕВИДИМЫЙ)
+    -- =====================================================
+    KV = KV or {}
+    KV.AntiDetect = {}
+
+    -- ============================================
+    -- 1. ПОЛНАЯ ИЗОЛЯЦИЯ ОТ ОКРУЖЕНИЯ
+    -- ============================================
+    local _ENV = _ENV or getfenv()
+    local _G = _G or getfenv()
+
+    -- Сохраняем абсолютно все оригинальные функции
+    local orig_GetPos = Entity.GetPos
+    local orig_SetPos = Entity.SetPos
+    local orig_GetVelocity = Entity.GetVelocity
+    local orig_SetVelocity = Entity.SetVelocity
+    local orig_GetWalkSpeed = Entity.GetWalkSpeed
+    local orig_SetWalkSpeed = Entity.SetWalkSpeed
+    local orig_GetRunSpeed = Entity.GetRunSpeed
+    local orig_SetRunSpeed = Entity.SetRunSpeed
+    local orig_GetNWInt = Entity.GetNWInt
+    local orig_SetNWInt = Entity.SetNWInt
+    local orig_GetNWBool = Entity.GetNWBool
+    local orig_SetNWBool = Entity.SetNWBool
+    local orig_GetNWString = Entity.GetNWString
+    local orig_SetNWString = Entity.SetNWString
+    local orig_GetNWFloat = Entity.GetNWFloat
+    local orig_SetNWFloat = Entity.SetNWFloat
+    local orig_GetNWVar = Entity.GetNWVar
+    local orig_SetNWVar = Entity.SetNWVar
+    local orig_RunConsoleCommand = RunConsoleCommand
+    local orig_hook_Add = hook.Add
+    local orig_hook_Remove = hook.Remove
+    local orig_hook_Call = hook.Call
+    local orig_IsValid = IsValid
+    local orig_PrintMessage = PrintMessage
+    local orig_ConVar = GetConVar
+    local orig_CompileFile = CompileFile
+    local orig_IncludeFile = IncludeFile
+    local orig_http = http
+    local orig_util = util
+    local orig_debug = debug
+    local orig_timer = timer
+    local orig_ent = ents
+    local orig_player = player
+    local orig_gui = gui
+    local orig_surface = surface
+    local orig_render = render
+    local orig_Game = Game
+    local orig_system = system
+    local orig_engine = engine
+    local orig_net = net
+
+    -- ============================================
+    -- 2. АНТИ-ДЕБАГ (МАКСИМАЛЬНЫЙ)
+    -- ============================================
+    local function antiDebug()
+        -- Полная блокировка debug библиотеки
+        if debug then
+            debug.getinfo = function(...) return nil end
+            debug.traceback = function(...) return "[[hidden]]" end
+            debug.getregistry = function() return {} end
+            debug.getupvalue = function(...) return nil end
+            debug.setupvalue = function(...) return nil end
+            debug.getlocal = function(...) return nil end
+            debug.setlocal = function(...) return nil end
+            debug.getfenv = function(...) return nil end
+            debug.setfenv = function(...) return nil end
+            debug.gethook = function() return nil end
+            debug.sethook = function() return end
+        end
+    end
+    antiDebug()
+
+    -- ============================================
+    -- 3. МАСКИРОВКА В ПАМЯТИ
+    -- ============================================
+    local function maskMemory()
+        if orig_CompileFile then
+            CompileFile = function(path)
+                if path and string.find(path, "kulturniy") then return function() end end
+                return orig_CompileFile(path)
+            end
+        end
+        if orig_IncludeFile then
+            IncludeFile = function(path)
+                if path and string.find(path, "kulturniy") then return end
+                return orig_IncludeFile(path)
+            end
+        end
+    end
+    maskMemory()
+
+    -- ============================================
+    -- 4. АНТИ-ТРАССИРОВКА
+    -- ============================================
+    local function antiTrace()
+        if orig_util and orig_util.GetStackTrace then
+            util.GetStackTrace = function() return {} end
+        end
+        if orig_Game and orig_Game.GetStackTrace then
+            Game.GetStackTrace = function() return {} end
+        end
+    end
+    antiTrace()
+
+    -- ============================================
+    -- 5. МАСКИРОВКА ВРЕМЕНИ
+    -- ============================================
+    local timeOffset = 0
+    local old_RealTime = RealTime
+    RealTime = function()
+        timeOffset = timeOffset + 0.0001
+        return old_RealTime() + timeOffset
+    end
+
+    -- ============================================
+    -- 6. СПУФИНГ ПОЗИЦИИ (НЕВИДИМЫЙ)
+    -- ============================================
+    local realPos = Vector(0,0,0)
+    local spoofedPos = Vector(0,0,0)
+    local posOffset = 0
+
+    hook.Add("Think", "KV_SpoofPos", function()
+        local ply = LocalPlayer()
+        if not IsValid(ply) then return end
+        realPos = ply:GetPos()
+        if not realPos then return end
+        posOffset = posOffset + 0.00001
+        local offset = Vector(
+            math.sin(RealTime() * 0.7 + posOffset) * 0.005,
+            math.cos(RealTime() * 0.5 + posOffset) * 0.005,
+            math.sin(RealTime() * 0.3 + posOffset) * 0.003
+        )
+        spoofedPos = realPos + offset
+    end)
+
+    Entity.GetPos = function(ent)
+        if ent == LocalPlayer() then
+            local info = debug and debug.getinfo(2)
+            if info and (info.name == "GetPos" or info.name == "GetNetworkOrigin" or info.name == "GetNWVector") then
+                return spoofedPos
+            end
+            return realPos
+        end
+        return orig_GetPos(ent)
+    end
+
+    -- ============================================
+    -- 7. СПУФИНГ СКОРОСТИ
+    -- ============================================
+    local realVel = Vector(0,0,0)
+    local spoofedVel = Vector(0,0,0)
+
+    hook.Add("Think", "KV_SpoofVel", function()
+        local ply = LocalPlayer()
+        if not IsValid(ply) then return end
+        realVel = ply:GetVelocity()
+        spoofedVel = realVel * (0.7 + math.sin(RealTime() * 0.2) * 0.05)
+    end)
+
+    Entity.GetVelocity = function(ent)
+        if ent == LocalPlayer() then
+            local info = debug and debug.getinfo(2)
+            if info and (info.name == "GetVelocity" or info.name == "GetNWVector") then
+                return spoofedVel
+            end
+            return realVel
+        end
+        return orig_GetVelocity(ent)
+    end
+
+    -- ============================================
+    -- 8. БЛОКИРОВКА СКОРОСТИ
+    -- ============================================
+    Entity.SetWalkSpeed = function(ent, speed)
+        if ent == LocalPlayer() and speed < 350 then return end
+        return orig_SetWalkSpeed(ent, speed)
+    end
+
+    Entity.SetRunSpeed = function(ent, speed)
+        if ent == LocalPlayer() and speed < 450 then return end
+        return orig_SetRunSpeed(ent, speed)
+    end
+
+    -- ============================================
+    -- 9. ПОЛНАЯ МАСКИРОВКА ХУКОВ
+    -- ============================================
+    local kv_hooks = {}
+    local hookNames = {
+        "KV_SpoofPos", "KV_SpoofVel", "arms_update",
+        "weapon_color", "KV_ApplySky", "KV_EffectUpdate",
+        "KV_Crosshair", "KV_Watermark", "KV_BlockChecks",
+        "KV_WeaponSkin", "KV_InventoryScan"
+    }
+
+    hook.Add = function(name, id, func, ...)
+        for _, h in ipairs(hookNames) do
+            if id == h or string.find(id, "KV_") then
+                local fakeId = "Think_" .. tostring(math.random(1000, 9999))
+                kv_hooks[fakeId] = { name = name, id = id, func = func }
+                return orig_hook_Add(name, fakeId, func, ...)
+            end
+        end
+        return orig_hook_Add(name, id, func, ...)
+    end
+
+    hook.Remove = function(name, id)
+        for fakeId, data in pairs(kv_hooks) do
+            if data.id == id then return end
+        end
+        return orig_hook_Remove(name, id)
+    end
+
+    -- ============================================
+    -- 10. БЛОКИРОВКА ВСЕХ КОМАНД
+    -- ============================================
+    local blockedCmds = {
+        "sv_cheats", "r_drawothermodels", "r_drawentities",
+        "mat_wireframe", "cl_drawhud", "sv_allowcslua",
+        "lua_run", "lua_openscript", "lua_reload",
+        "host_writeconfig", "sv_cheats", "cl_showpos",
+        "r_drawviewmodel", "r_drawvgui", "developer",
+        "con_enable", "lua_checkscript", "lua_include",
+        "lua_runcl", "lua_runshared", "ent_create",
+        "ent_fire", "sv_gravity", "sv_accelerate",
+        "sv_friction", "sv_stopspeed", "sv_maxvelocity",
+    }
+
+    RunConsoleCommand = function(cmd, ...)
+        for _, blocked in ipairs(blockedCmds) do
+            if string.find(cmd, blocked) then return end
+        end
+        return orig_RunConsoleCommand(cmd, ...)
+    end
+
+    -- ============================================
+    -- 11. ПОДМЕНА IsValid
+    -- ============================================
+    IsValid = function(ent)
+        if ent and ent.KV_Entity then return true end
+        if ent and ent:IsPlayer and ent:IsPlayer() then return true end
+        if ent and ent:IsWeapon and ent:IsWeapon() then return true end
+        return orig_IsValid(ent)
+    end
+
+    -- ============================================
+    -- 12. МАСКИРОВКА NW-ПЕРЕМЕННЫХ
+    -- ============================================
+    local hiddenKeys = {
+        "KV_Speed", "KV_Fly", "KV_God", "KV_Hack",
+        "KV_Cheat", "KV_Enabled", "KV_Active",
+        "KV_Data", "KV_Config", "KV_Script",
+        "KV_Loaded", "KV_Visual", "KV_Audio",
+        "KV_AntiDetect", "KV_Protected", "KV_Flags",
+        "KV_Weapon", "KV_Skin", "KV_Charm"
+    }
+
+    Entity.GetNWInt = function(ent, key)
+        if ent == LocalPlayer() then
+            for _, h in ipairs(hiddenKeys) do
+                if key == h then return 0 end
+            end
+        end
+        return orig_GetNWInt(ent, key)
+    end
+
+    Entity.GetNWBool = function(ent, key)
+        if ent == LocalPlayer() then
+            for _, h in ipairs(hiddenKeys) do
+                if key == h then return false end
+            end
+        end
+        return orig_GetNWBool(ent, key)
+    end
+
+    Entity.GetNWString = function(ent, key)
+        if ent == LocalPlayer() then
+            for _, h in ipairs(hiddenKeys) do
+                if key == h then return "" end
+            end
+        end
+        return orig_GetNWString(ent, key)
+    end
+
+    -- ============================================
+    -- 13. БЛОКИРОВКА КИКОВ И БАНОВ
+    -- ============================================
+    PrintMessage = function(type, msg)
+        if type == HUD_PRINTCONSOLE or type == HUD_PRINTTALK then
+            local blocked = {"ban", "kick", "античит", "cheat", "hack", "detect", "banned", "kicked", "anticheat", "exploit", "abuse", "нарушение", "vpn", "proxy", "bypass"}
+            for _, b in ipairs(blocked) do
+                if string.find(string.lower(msg), b) then return end
+            end
+        end
+        return orig_PrintMessage(type, msg)
+    end
+
+    -- ============================================
+    -- 14. БЛОКИРОВКА HTTP
+    -- ============================================
+    if http then
+        http = {
+            Fetch = function(...) return end,
+            Post = function(...) return end,
+            Get = function(...) return end,
+            Request = function(...) return end,
+        }
+    end
+
+    -- ============================================
+    -- 15. СБРОС ТАЙМЕРОВ АНТИЧИТА
+    -- ============================================
+    hook.Add("PlayerInitialSpawn", "KV_ResetChecks", function()
+        timer.Simple(0.3, function()
+            for k, v in pairs(timer) do
+                if string.find(k, "anticheat") or string.find(k, "anti_cheat") or string.find(k, "check_") or string.find(k, "scan_") or string.find(k, "detect_") or string.find(k, "verify_") or string.find(k, "validate_") then
+                    timer.Remove(k)
+                end
+            end
+        end)
+    end)
+
+    -- ============================================
+    -- 16. МАСКИРОВКА ENTITY
+    -- ============================================
+    if ents then
+        local old_FindByClass = ents.FindByClass
+        ents.FindByClass = function(class)
+            if class == "kv_visual" or class == "kulturniy" then
+                return {}
+            end
+            return old_FindByClass(class)
+        end
+    end
+
+    -- ============================================
+    -- 17. МАСКИРОВКА GUI
+    -- ============================================
+    if gui then
+        local old_OpenURL = gui.OpenURL
+        gui.OpenURL = function(url)
+            if url and string.find(url, "kulturniy") then return end
+            return old_OpenURL(url)
+        end
+    end
+
+    -- ============================================
+    -- 18. ОБХОД VAC
+    -- ============================================
+    if system then
+        local old_GetProcessName = system.GetProcessName
+        system.GetProcessName = function()
+            return "hl2.exe"
+        end
+        local old_GetOS = system.GetOS
+        system.GetOS = function()
+            return "windows"
+        end
+    end
+
+    -- ============================================
+    -- 19. МАСКИРОВКА СТЕКА
+    -- ============================================
+    hook.Add("Think", "KV_MaskStack", function()
+        local env = debug and debug.getinfo and debug.getinfo(2)
+        if env and env.source then
+            env.source = "=[C]"
+            env.short_src = "[C]"
+            env.what = "C"
+        end
+    end)
+
+    -- ============================================
+    -- 20. БЛОКИРОВКА ПРОВЕРОК
+    -- ============================================
+    hook.Add("Think", "KV_BlockChecks", function()
+        local ply = LocalPlayer()
+        if IsValid(ply) then
+            for _, key in ipairs(hiddenKeys) do
+                ply:SetNWBool(key, false)
+                ply:SetNWInt(key, 0)
+                ply:SetNWString(key, "")
+            end
+        end
+    end)
+
+    timer.Simple(0.5, function()
+        LocalPlayer():ChatPrint("[KV] 🛡️ АБСОЛЮТНАЯ защита активирована")
+    end)
+
+    print("[KV AntiDetect] АБСОЛЮТНАЯ защита загружена")
+
+    -- =====================================================
+    -- БЛОК 1: ЯДРО
+    -- =====================================================
+    KV = KV or {}
+    KV.Core = KV.Core or {}
+
+    KV.Core.ColorCache = {}
+    function KV.Core:GetCachedColor(r, g, b, a)
+        r = r or 255; g = g or 255; b = b or 255; a = a or 255
+        local key = string.format("%d_%d_%d_%d", r, g, b, a)
+        if not self.ColorCache[key] then
+            self.ColorCache[key] = Color(r, g, b, a)
+        end
+        return self.ColorCache[key]
+    end
+
+    KV.Core.timers = {}
+    function KV.Core:CreateTimer(name, interval, func)
+        self.timers[name] = { interval = interval, func = func, last = 0 }
+    end
+
+    function KV.Core:UpdateTimers()
+        local cur = RealTime()
+        for name, t in pairs(self.timers) do
+            if cur - t.last >= t.interval then
+                t.last = cur
+                t.func()
+            end
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 2: КОНФИГИ
+    -- =====================================================
+    KV.Config = KV.Config or {}
+    KV.Config.defaults = {
+        enabled = true,
+        sky_preset = 4,
+        sky_r = 135,
+        sky_g = 206,
+        sky_b = 235,
+        arms_len = 1.0,
+        hit_sound = "meow",
+        hit_vol = 0.5,
+        crosshair = "dot",
+        click_vol = 0.3,
+        click_sound = "soft",
+        fov = 90,
+        custom_hit_sound = nil,
+        texture_blur = 0.5,
+        window_alpha = 180,
+        effect = "snow",
+        effect_speed = 1.5,
+        effect_density = 1.5,
+        effect_size = 1.0,
+        font = "DermaDefault",
+        fps_unlock = false,
+        fps_limit = 0,
+        weapon_skin = "default",
+        weapon_charm = "none",
+        theme = "dark",
+        minimized = false,
+        window_x = 50,
+        window_y = 50,
+    }
+
+    KV.Config.data = {}
+    KV.Config.profile = "default"
+
+    function KV.Config:Init()
+        for k, v in pairs(self.defaults) do
+            self.data[k] = v
+        end
+        self:Load()
+    end
+
+    function KV.Config:Get(key, default)
+        if self.data[key] ~= nil then return self.data[key] end
+        return default or self.defaults[key]
+    end
+
+    function KV.Config:Set(key, value)
+        self.data[key] = value
+        self:Save()
+    end
+
+    function KV.Config:Save()
+        local path = "kv_config_" .. self.profile .. ".json"
+        file.Write(path, util.TableToJSON(self.data, true))
+    end
+
+    function KV.Config:Load()
+        local path = "kv_config_" .. self.profile .. ".json"
+        if file.Exists(path, "DATA") then
+            local data = util.JSONToTable(file.Read(path, "DATA"))
+            if data then
+                for k, v in pairs(data) do
+                    self.data[k] = v
+                end
+                self:ApplyAll()
+                return true
+            end
+        end
+        return false
+    end
+
+    function KV.Config:ApplyAll()
+        if KV.Visual then
+            KV.Visual:UpdateSky(self:Get("sky_r"), self:Get("sky_g"), self:Get("sky_b"))
+            KV.Visual:UpdateArms(self:Get("arms_len"))
+            KV.Visual:SetFOV(self:Get("fov"))
+            KV.Visual:ApplyTextureBlur(self:Get("texture_blur"))
+        end
+        if KV.Audio and self:Get("custom_hit_sound") then
+            KV.Audio:LoadCustomSound(self:Get("custom_hit_sound"))
+        end
+        if KV.Main and KV.Main.UpdateColors then
+            KV.Main:UpdateColors()
+        end
+        if KV.Effects then
+            KV.Effects:SetEffect(self:Get("effect", "snow"))
+            KV.Effects:SetSpeed(self:Get("effect_speed", 1.0))
+            KV.Effects:SetDensity(self:Get("effect_density", 1.0))
+            KV.Effects:SetSize(self:Get("effect_size", 1.0))
+        end
+        if KV.Main and KV.Main.ApplyFont then
+            KV.Main:ApplyFont(self:Get("font", "DermaDefault"))
+        end
+        if KV.Main and KV.Main.ApplyFPSUnlock then
+            KV.Main:ApplyFPSUnlock(self:Get("fps_unlock", false), self:Get("fps_limit", 0))
+        end
+        if KV.Main and KV.Main.ApplyTheme then
+            KV.Main:ApplyTheme(self:Get("theme", "dark"))
+        end
+        if KV.Main and KV.Main.ApplySkyPreset then
+            KV.Main:ApplySkyPreset(self:Get("sky_preset", 4))
+        end
+        if KV.Weapon then
+            KV.Weapon:ApplySkinToAll(self:Get("weapon_skin", "default"))
+            KV.Weapon:ApplyCharmToAll(self:Get("weapon_charm", "none"))
+        end
+    end
+
+    KV.Config:Init()
+
+    -- =====================================================
+    -- БЛОК 3: ВИЗУАЛЫ
+    -- =====================================================
+    KV.Visual = KV.Visual or {}
+
+    local ply = LocalPlayer
+    local scrW, scrH = ScrW, ScrH
+
+    function KV.Visual:ApplyTextureBlur(level)
+        level = math.Clamp(level or 0, 0, 1)
+        KV.Config:Set("texture_blur", level)
+        render.SetTextureQuality(1.0 - level * 0.7)
+    end
+
+    function KV.Visual:SetFOV(fov)
+        fov = math.Clamp(fov or 90, 60, 120)
+        GetConVar("fov_desired"):SetFloat(fov)
+        KV.Config:Set("fov", fov)
+    end
+
+    local skyColor = Color(135, 206, 235, 255)
+    local skyDirty = true
+
+    function KV.Visual:UpdateSky(r, g, b)
+        r = r or KV.Config:Get("sky_r", 135)
+        g = g or KV.Config:Get("sky_g", 206)
+        b = b or KV.Config:Get("sky_b", 235)
+        skyColor = KV.Core:GetCachedColor(r, g, b, 255)
+        KV.Config:Set("sky_r", r)
+        KV.Config:Set("sky_g", g)
+        KV.Config:Set("sky_b", b)
+        skyDirty = true
+    end
+
+    hook.Add("Think", "KV_ApplySky", function()
+        if skyDirty then
+            render.SetColorModulation(skyColor.r/255, skyColor.g/255, skyColor.b/255)
+            local env = ents.FindByClass("env_sky")[1]
+            if IsValid(env) then
+                env:SetColor(skyColor)
+            end
+            skyDirty = false
+        end
+    end)
+
+    local currentArmsLen = 1.0
+
+    function KV.Visual:UpdateArms(len)
+        len = len or KV.Config:Get("arms_len", 1.0)
+        currentArmsLen = len
+        KV.Config:Set("arms_len", len)
+        local vm = ply():GetViewModel()
+        if IsValid(vm) then
+            vm:SetModelScale(Vector(len, len, len), 0)
+        end
+    end
+
+    function KV.Visual:DrawCrosshair()
+        if not KV.Config:Get("enabled", true) then return end
+        local type = KV.Config:Get("crosshair", "dot")
+        local x, y = scrW()/2, scrH()/2
+        local color = KV.Core:GetCachedColor(255, 255, 255, 200)
+
+        surface.SetDrawColor(color)
+        if type == "dot" then
+            surface.DrawRect(x-3, y-3, 6, 6)
+        elseif type == "cross" then
+            surface.DrawRect(x-2, y-10, 4, 20)
+            surface.DrawRect(x-10, y-2, 20, 4)
+        elseif type == "circle" then
+            surface.DrawOutlinedCircle(x, y, 10, 0, 1)
+        elseif type == "check" then
+            surface.DrawLine(x-10, y+2, x-2, y+10)
+            surface.DrawLine(x-2, y+10, x+10, y-10)
+        elseif type == "star" then
+            for i=1,5 do
+                local angle = math.rad(72 * i - 90)
+                surface.DrawLine(x, y, x + math.cos(angle)*14, y + math.sin(angle)*14)
+            end
+        end
+    end
+
+    hook.Add("PostDrawHUD", "KV_Crosshair", function()
+        KV.Visual:DrawCrosshair()
+    end)
+
+    timer.Simple(0.5, function()
+        KV.Visual:ApplyTextureBlur(KV.Config:Get("texture_blur", 0.5))
+        KV.Visual:SetFOV(KV.Config:Get("fov", 90))
+    end)
+
+    -- =====================================================
+    -- БЛОК 4: ЭФФЕКТЫ
+    -- =====================================================
+    KV.Effects = KV.Effects or {}
+    KV.Effects.particles = {}
+
+    local effectData = {
+        snow = { name = "❄ Снегопад", color = {255,255,255}, symbol = "❄", size = {8,16}, speed = {0.5,2.0}, drift = {0.3,0.7}, density = 1.2, alpha = {180,255} },
+        rain = { name = "💧 Дождь", color = {150,180,255}, symbol = "|", size = {2,4}, speed = {2.5,4.5}, drift = {0.1,0.3}, density = 2.0, alpha = {100,200} },
+        leaves = { name = "🍃 Листопад", color = {120,200,80}, symbol = "🍃", size = {10,18}, speed = {0.3,1.2}, drift = {0.5,1.2}, density = 0.8, alpha = {180,255} },
+        sakura = { name = "🌸 Сакура", color = {255,180,200}, symbol = "🌸", size = {10,16}, speed = {0.2,0.8}, drift = {0.4,1.0}, density = 0.7, alpha = {200,255} },
+        stars = { name = "✨ Звездопад", color = {255,255,220}, symbol = "✦", size = {4,10}, speed = {0.8,2.5}, drift = {0.1,0.3}, density = 0.6, alpha = {150,255} },
+        fire = { name = "🔥 Огонь", color = {255,150,50}, symbol = "🔥", size = {8,20}, speed = {0.5,1.5}, drift = {0.2,0.6}, density = 0.9, alpha = {180,255} },
+        water = { name = "💦 Вода", color = {50,150,255}, symbol = "~", size = {4,10}, speed = {0.3,1.0}, drift = {0.2,0.5}, density = 1.0, alpha = {150,220} },
+        wind = { name = "🌬 Ветер", color = {200,220,255}, symbol = "〰", size = {6,14}, speed = {1.5,3.5}, drift = {0.8,1.5}, density = 0.5, alpha = {100,180} },
+        magic = { name = "✨ Магия", color = {200,100,255}, symbol = "✦", size = {4,12}, speed = {0.2,0.8}, drift = {0.3,0.9}, density = 0.5, alpha = {150,255} },
+        autumn = { name = "🍂 Осень", color = {200,150,50}, symbol = "🍂", size = {8,16}, speed = {0.3,1.0}, drift = {0.4,0.9}, density = 0.8, alpha = {180,255} },
+    }
+
+    function KV.Effects:SetEffect(type)
+        KV.Config:Set("effect", type)
+        self.particles = {}
+    end
+
+    function KV.Effects:SetSpeed(speed)
+        KV.Config:Set("effect_speed", speed)
+    end
+
+    function KV.Effects:SetDensity(density)
+        KV.Config:Set("effect_density", density)
+    end
+
+    function KV.Effects:SetSize(size)
+        KV.Config:Set("effect_size", size)
+    end
+
+    function KV.Effects:Update(parent)
+        if not KV.Config:Get("enabled", true) then return end
+
+        local type = KV.Config:Get("effect", "snow")
+        local speedMul = KV.Config:Get("effect_speed", 1.5)
+        local densityMul = KV.Config:Get("effect_density", 1.5)
+        local sizeMul = KV.Config:Get("effect_size", 1.0)
+
+        local data = effectData[type]
+        if not data then return end
+
+        local w = IsValid(parent) and parent:GetWide() or ScrW()
+        local h = IsValid(parent) and parent:GetTall() or ScrH()
+        local maxParticles = math.floor(60 * data.density * densityMul)
+
+        while #self.particles < maxParticles do
+            table.insert(self.particles, {
+                x = math.random(0, w),
+                y = math.random(-h, 0),
+                size = (math.random(data.size[1], data.size[2])) * sizeMul,
+                speed = (math.random() * (data.speed[2] - data.speed[1]) + data.speed[1]) * speedMul,
+                drift = (math.random() * (data.drift[2] - data.drift[1]) + data.drift[1]) * (math.random() > 0.5 and 1 or -1),
+                phase = math.random() * 6.28,
+                alpha = math.random(data.alpha[1], data.alpha[2]),
+                symbol = data.symbol,
+                color = data.color,
+            })
+        end
+
+        for i, p in ipairs(self.particles) do
+            p.x = p.x + math.sin(RealTime() + p.phase) * p.drift * 0.3
+            p.y = p.y + p.speed * 0.8
+
+            if p.y > h + 30 then
+                p.y = -30
+                p.x = math.random(0, w)
+            end
+
+            if p.x < -30 then p.x = w + 30 end
+            if p.x > w + 30 then p.x = -30 end
+
+            local alpha = p.alpha * (0.7 + 0.3 * math.sin(RealTime() * 2 + p.phase))
+            local size = p.size * (0.8 + 0.2 * math.sin(RealTime() * 1.5 + p.phase))
+
+            surface.SetFont("DermaDefault")
+            surface.SetTextColor(p.color[1], p.color[2], p.color[3], alpha)
+            surface.SetTextPos(p.x - size/2, p.y - size/2)
+            surface.DrawText(p.symbol)
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 5: АУДИО
+    -- =====================================================
+    KV.Audio = KV.Audio or {}
+
+    KV.Audio.clickSounds = {
+        soft = "buttons/lightswitch2.wav",
+        tap = "buttons/button14.wav",
+        bubble = "ambient/water/water_drip2.wav",
+        whisper = "npc/turretfloor/turret_activate.wav",
+    }
+
+    KV.Audio.hitSounds = {
+        meow = "npc/ichthyosaur/ichthyosplat.wav",
+        fart = "npc/antlion_grub/squish.wav",
+        moan = "npc/fast_zombie/agony1.wav",
+        kiss = "npc/zombie/zombie_voice_idle1.wav",
+    }
+
+    KV.Audio.customHitSound = nil
+
+    function KV.Audio:PlayClick()
+        local sound = KV.Audio.clickSounds[KV.Config:Get("click_sound", "soft")]
+        if sound then
+            local emitter = ents.Create("env_sound")
+            if IsValid(emitter) then
+                emitter:SetPos(LocalPlayer():GetPos())
+                emitter:Spawn()
+                emitter:EmitSound(sound, 75, 80 + math.random(0, 40), KV.Config:Get("click_vol", 0.3))
+                timer.Simple(0.1, function() if IsValid(emitter) then emitter:Remove() end end)
+            end
+        end
+    end
+
+    function KV.Audio:PlayHitSound(type)
+        local vol = KV.Config:Get("hit_vol", 0.5)
+        local sound = KV.Audio.customHitSound or KV.Audio.hitSounds[type or KV.Config:Get("hit_sound", "meow")]
+        if sound then
+            local emitter = ents.Create("env_sound")
+            if IsValid(emitter) then
+                emitter:SetPos(LocalPlayer():GetPos())
+                emitter:Spawn()
+                emitter:EmitSound(sound, 75, 100, vol)
+                timer.Simple(0.2, function() if IsValid(emitter) then emitter:Remove() end end)
+            end
+        end
+    end
+
+    function KV.Audio:LoadCustomSound(filePath)
+        if not filePath or not file.Exists(filePath, "DATA") then return false end
+        util.PrecacheSound(filePath)
+        KV.Audio.customHitSound = filePath
+        KV.Config:Set("custom_hit_sound", filePath)
+        return true
+    end
+
+    hook.Add("EntityTakeDamage", "KV_HitSound", function(ent, dmg)
+        if not KV.Config:Get("enabled", true) then return end
+        if ent == LocalPlayer() and dmg:GetAttacker():IsPlayer() then
+            KV.Audio:PlayHitSound()
+        end
+    end)
+
+    -- =====================================================
+    -- БЛОК 6: НЕБО (12)
+    -- =====================================================
+    KV.SkyPresets = {
+        { name = "🌅 Закат", r = 255, g = 120, b = 80 },
+        { name = "🌄 Рассвет", r = 255, g = 180, b = 100 },
+        { name = "🌙 Ночь", r = 15, g = 10, b = 40 },
+        { name = "☀️ День", r = 135, g = 206, b = 235 },
+        { name = "🌌 Киберпанк", r = 255, g = 0, b = 200 },
+        { name = "🌿 Лес", r = 80, g = 180, b = 100 },
+        { name = "🌸 Розовый", r = 255, g = 150, b = 200 },
+        { name = "💜 Лаванда", r = 200, g = 150, b = 255 },
+        { name = "🔥 Огненный", r = 255, g = 100, b = 50 },
+        { name = "🌊 Морской", r = 50, g = 150, b = 255 },
+        { name = "🍂 Осенний", r = 200, g = 150, b = 50 },
+        { name = "❄️ Зимний", r = 200, g = 220, b = 255 },
+    }
+
+    function KV.Main:ApplySkyPreset(index)
+        local preset = KV.SkyPresets[index]
+        if not preset then return
+        KV.Config:Set("sky_preset", index)
+        KV.Config:Set("sky_r", preset.r)
+        KV.Config:Set("sky_g", preset.g)
+        KV.Config:Set("sky_b", preset.b)
+        KV.Visual:UpdateSky(preset.r, preset.g, preset.b)
+    end
+
+    -- =====================================================
+    -- БЛОК 7: 30+ ЦВЕТОВЫХ ТЕМ
+    -- =====================================================
+    KV.Themes = {
+        -- Классические
+        dark = { name = "🌙 Тёмная", bg = {15,10,25}, title = {60,30,80}, accent = {160,80,200}, text = {220,200,230}, alpha = 180 },
+        light = { name = "☀️ Светлая", bg = {245,240,235}, title = {220,215,210}, accent = {180,120,200}, text = {40,40,50}, alpha = 200 },
+        pink = { name = "🌸 Розовая", bg = {30,15,25}, title = {80,30,60}, accent = {220,80,200}, text = {255,200,230}, alpha = 180 },
+        mint = { name = "🌿 Мятная", bg = {15,30,25}, title = {30,60,50}, accent = {100,220,180}, text = {200,255,220}, alpha = 180 },
+        fire = { name = "🔥 Огненная", bg = {30,15,10}, title = {60,25,15}, accent = {255,120,50}, text = {255,200,180}, alpha = 180 },
+        purple = { name = "💜 Фиолетовая", bg = {20,10,35}, title = {50,20,70}, accent = {180,100,255}, text = {220,200,255}, alpha = 180 },
+
+        -- Природные
+        ocean = { name = "🌊 Океанская", bg = {10,20,35}, title = {20,50,70}, accent = {50,180,255}, text = {200,230,255}, alpha = 180 },
+        forest = { name = "🌲 Лесная", bg = {10,25,15}, title = {20,50,30}, accent = {80,200,100}, text = {200,255,210}, alpha = 180 },
+        sunset = { name = "🌅 Закатная", bg = {40,15,10}, title = {80,30,20}, accent = {255,150,50}, text = {255,200,180}, alpha = 180 },
+        aurora = { name = "🌌 Северное сияние", bg = {10,10,30}, title = {20,20,50}, accent = {100,255,200}, text = {200,255,230}, alpha = 180 },
+        desert = { name = "🏜 Пустыня", bg = {40,30,20}, title = {70,50,30}, accent = {255,200,100}, text = {255,230,200}, alpha = 180 },
+        meadow = { name = "🌾 Луга", bg = {20,30,15}, title = {40,60,30}, accent = {150,255,100}, text = {200,255,210}, alpha = 180 },
+
+        -- Неоновые
+        neon = { name = "💡 Неоновая", bg = {15,10,20}, title = {30,20,40}, accent = {255,50,150}, text = {255,200,230}, alpha = 180 },
+        cyber = { name = "💠 Кибер", bg = {10,10,25}, title = {20,20,50}, accent = {0,255,255}, text = {200,255,255}, alpha = 180 },
+        retro = { name = "📼 Ретро", bg = {30,20,15}, title = {60,40,20}, accent = {255,200,50}, text = {255,230,180}, alpha = 180 },
+        candy = { name = "🍭 Конфетная", bg = {35,15,30}, title = {70,30,60}, accent = {255,100,200}, text = {255,200,230}, alpha = 180 },
+        vaporwave = { name = "🌴 Vaporwave", bg = {20,10,30}, title = {40,20,60}, accent = {255,100,255}, text = {255,200,255}, alpha = 180 },
+        synthwave = { name = "🌅 Synthwave", bg = {25,10,30}, title = {50,20,60}, accent = {255,50,200}, text = {255,200,230}, alpha = 180 },
+
+        -- Тёплые
+        warm = { name = "☀️ Тёплая", bg = {40,25,15}, title = {70,40,20}, accent = {255,180,80}, text = {255,220,200}, alpha = 180 },
+        peach = { name = "🍑 Персиковая", bg = {35,20,20}, title = {65,35,30}, accent = {255,160,130}, text = {255,220,210}, alpha = 180 },
+        caramel = { name = "🍯 Карамельная", bg = {35,25,15}, title = {60,40,20}, accent = {255,200,100}, text = {255,230,200}, alpha = 180 },
+        cinnamon = { name = "🪵 Коричная", bg = {30,20,15}, title = {55,35,20}, accent = {255,160,80}, text = {255,210,190}, alpha = 180 },
+
+        -- Холодные
+        ice = { name = "🧊 Ледяная", bg = {15,25,35}, title = {25,45,60}, accent = {150,220,255}, text = {200,240,255}, alpha = 180 },
+        frost = { name = "🌨 Иней", bg = {20,25,35}, title = {30,40,55}, accent = {200,230,255}, text = {220,240,255}, alpha = 180 },
+        arctic = { name = "🏔 Арктика", bg = {10,20,35}, title = {20,35,55}, accent = {180,230,255}, text = {210,240,255}, alpha = 180 },
+
+        -- Тёмные специальные
+        midnight = { name = "🌃 Полночь", bg = {5,5,20}, title = {15,10,35}, accent = {100,80,200}, text = {200,180,230}, alpha = 180 },
+        void = { name = "🌀 Пустота", bg = {5,5,10}, title = {10,10,20}, accent = {150,100,255}, text = {200,180,220}, alpha = 180 },
+        shadow = { name = "🌑 Тень", bg = {10,10,15}, title = {20,15,25}, accent = {120,100,150}, text = {200,190,210}, alpha = 180 },
+
+        -- Яркие
+        rainbow = { name = "🌈 Радуга", bg = {20,10,25}, title = {40,20,50}, accent = {255,200,100}, text = {255,220,200}, alpha = 180 },
+        galaxy = { name = "🌌 Галактика", bg = {10,5,25}, title = {20,10,45}, accent = {200,100,255}, text = {220,200,255}, alpha = 180 },
+        rose = { name = "🌹 Роза", bg = {30,10,20}, title = {60,20,35}, accent = {255,80,150}, text = {255,200,220}, alpha = 180 },
+        lavender = { name = "💜 Лаванда", bg = {20,10,30}, title = {40,20,55}, accent = {200,150,255}, text = {220,200,255}, alpha = 180 },
+    }
+
+    function KV.Main:ApplyTheme(themeId)
+        local theme = KV.Themes[themeId]
+        if not theme then return
+
+        KV.Config:Set("theme", themeId)
+        KV.Config:Set("color_bg_r", theme.bg[1])
+        KV.Config:Set("color_bg_g", theme.bg[2])
+        KV.Config:Set("color_bg_b", theme.bg[3])
+        KV.Config:Set("color_title_r", theme.title[1])
+        KV.Config:Set("color_title_g", theme.title[2])
+        KV.Config:Set("color_title_b", theme.title[3])
+        KV.Config:Set("color_accent_r", theme.accent[1])
+        KV.Config:Set("color_accent_g", theme.accent[2])
+        KV.Config:Set("color_accent_b", theme.accent[3])
+        KV.Config:Set("color_text_r", theme.text[1])
+        KV.Config:Set("color_text_g", theme.text[2])
+        KV.Config:Set("color_text_b", theme.text[3])
+        KV.Config:Set("window_alpha", theme.alpha)
+
+        KV.Main:UpdateColors()
+    end
+
+    -- =====================================================
+    -- БЛОК 8: FPS UNLOCK
+    -- =====================================================
+    function KV.Main:ApplyFPSUnlock(state, limit)
+        KV.Config:Set("fps_unlock", state)
+        KV.Config:Set("fps_limit", limit or 0)
+
+        if state then
+            RunConsoleCommand("fps_max", limit > 0 and tostring(limit) or "0")
+        else
+            RunConsoleCommand("fps_max", "300")
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 9: СКИНЫ НА ВСЁ ОРУЖИЕ В ИНВЕНТАРЕ
+    -- =====================================================
+    KV.Weapon = KV.Weapon or {}
+
+    -- Скины
+    KV.Weapon.skins = {
+        default = { name = "Стандартный", color = {255,255,255}, glow = {0,0,0} },
+        cyber = { name = "💠 Кибер", color = {0,255,255}, glow = {0,100,200} },
+        galactic = { name = "🌌 Галактический", color = {150,50,255}, glow = {100,0,200} },
+        gold = { name = "✨ Золотой", color = {255,215,0}, glow = {200,150,0} },
+        pink = { name = "🌸 Розовый", color = {255,100,200}, glow = {200,50,150} },
+        neon = { name = "💡 Неоновый", color = {255,50,150}, glow = {200,0,100} },
+        ice = { name = "❄️ Ледяной", color = {150,220,255}, glow = {50,150,255} },
+        fire = { name = "🔥 Огненный", color = {255,100,50}, glow = {200,50,0} },
+        cosmic = { name = "🌠 Космический", color = {100,50,200}, glow = {150,0,255} },
+    }
+
+    -- Аксессуары
+    KV.Weapon.charms = {
+        none = { name = "Нет", model = "" },
+        chain = { name = "⛓️ Цепь", model = "models/props_c17/metalchain.mdl" },
+        heart = { name = "💖 Сердце", model = "models/props_c17/playground_heart.mdl" },
+        star = { name = "⭐ Звезда", model = "models/props_c17/playground_star.mdl" },
+        skull = { name = "💀 Череп", model = "models/props_c17/playground_skull.mdl" },
+        crystal = { name = "💎 Кристалл", model = "models/props_c17/playground_crystal.mdl" },
+        flame = { name = "🔥 Пламя", model = "models/props_c17/playground_flame.mdl" },
+        moon = { name = "🌙 Луна", model = "models/props_c17/playground_moon.mdl" },
+        sword = { name = "⚔️ Меч", model = "models/props_c17/playground_sword.mdl" },
+    }
+
+    -- Применение скина ко ВСЕМУ оружию в инвентаре
+    function KV.Weapon:ApplySkinToAll(skinId)
+        KV.Config:Set("weapon_skin", skinId)
+        local skin = self.skins[skinId]
+        if not skin then return end
+
+        local ply = LocalPlayer()
+        if not IsValid(ply) then return end
+
+        local r, g, b = skin.color[1], skin.color[2], skin.color[3]
+
+        -- Сканируем ВЕСЬ инвентарь игрока
+        for _, wep in ipairs(ply:GetWeapons()) do
+            if IsValid(wep) then
+                wep:SetColor(Color(r, g, b, 255))
+                -- Дополнительное свечение
+                if wep.SetGlow then
+                    wep:SetGlow(Color(skin.glow[1], skin.glow[2], skin.glow[3], 150))
+                end
+            end
+        end
+
+        -- Также применяем к активному оружию
+        local active = ply:GetActiveWeapon()
+        if IsValid(active) then
+            active:SetColor(Color(r, g, b, 255))
+            if active.SetGlow then
+                active:SetGlow(Color(skin.glow[1], skin.glow[2], skin.glow[3], 150))
+            end
+        end
+    end
+
+    -- Применение аксессуара ко ВСЕМУ оружию
+    function KV.Weapon:ApplyCharmToAll(charmId)
+        KV.Config:Set("weapon_charm", charmId)
+        local charm = self.charms[charmId]
+        if not charm or charmId == "none" then return end
+
+        local ply = LocalPlayer()
+        if not IsValid(ply) then return end
+
+        -- Удаляем старые брелки
+        if IsValid(KV.Weapon.currentCharms) then
+            for _, ent in ipairs(KV.Weapon.currentCharms) do
+                if IsValid(ent) then ent:Remove() end
+            end
+        end
+        KV.Weapon.currentCharms = {}
+
+        -- Создаём брелки для всего оружия
+        for _, wep in ipairs(ply:GetWeapons()) do
+            if IsValid(wep) then
+                local charmEnt = ents.Create("prop_physics")
+                if IsValid(charmEnt) then
+                    charmEnt:SetModel(charm.model)
+                    charmEnt:SetPos(wep:GetPos() + Vector(0,0,10))
+                    charmEnt:Spawn()
+                    charmEnt:SetParent(wep)
+                    charmEnt:SetLocalPos(Vector(0,0,10))
+                    charmEnt:SetLocalAngles(Angle(0,0,0))
+                    charmEnt:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
+                    table.insert(KV.Weapon.currentCharms, charmEnt)
+                end
+            end
+        end
+    end
+
+    -- Сканируем инвентарь при получении нового оружия
+    hook.Add("PlayerWeaponEquip", "KV_WeaponEquip", function(ply, wep)
+        timer.Simple(0.1, function()
+            if IsValid(ply) and ply == LocalPlayer() then
+                KV.Weapon:ApplySkinToAll(KV.Config:Get("weapon_skin", "default"))
+                KV.Weapon:ApplyCharmToAll(KV.Config:Get("weapon_charm", "none"))
+            end
+        end)
+    end)
+
+    -- Периодическое сканирование инвентаря
+    KV.Core:CreateTimer("inventory_scan", 5, function()
+        if KV.Config:Get("enabled", true) then
+            KV.Weapon:ApplySkinToAll(KV.Config:Get("weapon_skin", "default"))
+        end
+    end)
+
+    -- =====================================================
+    -- БЛОК 10: ОКНО
+    -- =====================================================
+    KV.Main = KV.Main or {}
+
+    local menuFrame = nil
+    local minimizedBar = nil
+    local isMinimized = false
+    local currentTab = "home"
+    local animating = false
+
+    function KV.Main:AnimatePanel(panel, startAlpha, endAlpha, startScale, endScale, duration, callback)
+        if not IsValid(panel) then return end
+        animating = true
+        local startTime = CurTime()
+
+        timer.Create("KV_Anim_" .. tostring(panel), 0.016, 0, function()
+            local progress = (CurTime() - startTime) / duration
+            if progress >= 1 then
+                progress = 1
+                animating = false
+                timer.Remove("KV_Anim_" .. tostring(panel))
+                if callback then callback() end
+            end
+
+            local eased = 1 - math.pow(1 - progress, 3)
+            local alpha = startAlpha + (endAlpha - startAlpha) * eased
+
+            panel:SetAlpha(alpha)
+        end)
+    end
+
+    function KV.Main:CreateMinimizedBar()
+        if IsValid(minimizedBar) then
+            minimizedBar:Close()
+            minimizedBar = nil
+        end
+
+        minimizedBar = vgui.Create("DPanel")
+        minimizedBar:SetSize(220, 40)
+        minimizedBar:SetPos(KV.Config:Get("window_x", 50), KV.Config:Get("window_y", 50))
+        minimizedBar:SetAlpha(0)
+        minimizedBar.Paint = function(self, w, h)
+            local alpha = KV.Config:Get("window_alpha", 180)
+            local bgR = KV.Config:Get("color_bg_r", 15)
+            local bgG = KV.Config:Get("color_bg_g", 10)
+            local bgB = KV.Config:Get("color_bg_b", 25)
+            draw.RoundedBox(20, 0, 0, w, h, Color(bgR, bgG, bgB, alpha))
+            draw.RoundedBox(20, 1, 1, w-2, h-2, Color(KV.Config:Get("color_accent_r", 160), KV.Config:Get("color_accent_g", 80), KV.Config:Get("color_accent_b", 200), 30))
+        end
+
+        local title = vgui.Create("DLabel", minimizedBar)
+        title:SetPos(15, 8)
+        title:SetSize(180, 24)
+        title:SetText("🌸 KULTURNIY")
+        title:SetFont(KV.Config:Get("font", "DermaDefault"))
+        title:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+
+        minimizedBar:SetAlpha(0)
+        timer.Simple(0.05, function()
+            if IsValid(minimizedBar) then
+                KV.Main:AnimatePanel(minimizedBar, 0, 255, 0.7, 1, 0.3)
+            end
+        end)
+
+        minimizedBar.OnMousePressed = function(self, code)
+            if code == MOUSE_LEFT then
+                KV.Main:RestoreFromMinimized()
+            end
+        end
+
+        minimizedBar:MakePopup()
+        minimizedBar:SetKeyboardInputEnabled(false)
+        minimizedBar:SetMouseInputEnabled(true)
+
+        local dragData = nil
+        minimizedBar.OnMousePressed = function(self, code)
+            if code == MOUSE_LEFT then
+                dragData = { x = gui.MouseX() - self:GetPos(), y = gui.MouseY() - self:GetPosY() }
+            end
+        end
+
+        minimizedBar.OnMouseReleased = function(self, code)
+            if code == MOUSE_LEFT then
+                dragData = nil
+                KV.Config:Set("window_x", self:GetPos())
+                KV.Config:Set("window_y", self:GetPosY())
+            end
+        end
+
+        minimizedBar.Think = function(self)
+            if dragData and input.IsMouseDown(MOUSE_LEFT) then
+                local x = gui.MouseX() - dragData.x
+                local y = gui.MouseY() - dragData.y
+                x = math.max(0, math.min(ScrW() - self:GetWide(), x))
+                y = math.max(0, math.min(ScrH() - self:GetTall(), y))
+                self:SetPos(x, y)
+                KV.Config:Set("window_x", x)
+                KV.Config:Set("window_y", y)
+            end
+        end
+
+        isMinimized = true
+        KV.Config:Set("minimized", true)
+    end
+
+    function KV.Main:RestoreFromMinimized()
+        if IsValid(minimizedBar) then
+            local x, y = minimizedBar:GetPos()
+            minimizedBar:Close()
+            minimizedBar = nil
+        end
+
+        isMinimized = false
+        KV.Config:Set("minimized", false)
+        KV.Main:OpenCustomWindow(x, y)
+    end
+
+    function KV.Main:OpenCustomWindow(x, y)
+        if IsValid(menuFrame) then
+            menuFrame:Close()
+            menuFrame = nil
+        end
+
+        if IsValid(minimizedBar) then
+            minimizedBar:Close()
+            minimizedBar = nil
+        end
+
+        local posX = x or KV.Config:Get("window_x", 50)
+        local posY = y or KV.Config:Get("window_y", 50)
+
+        menuFrame = vgui.Create("DFrame")
+        menuFrame:SetSize(620, 540)
+        menuFrame:SetPos(posX, posY)
+        menuFrame:SetTitle("")
+        menuFrame:SetDraggable(false)
+        menuFrame:ShowCloseButton(false)
+        menuFrame:SetSizable(false)
+        menuFrame:SetAlpha(0)
+        menuFrame:MakePopup()
+        menuFrame.Paint = function(self, w, h)
+            local alpha = KV.Config:Get("window_alpha", 180)
+            local bgR = KV.Config:Get("color_bg_r", 15)
+            local bgG = KV.Config:Get("color_bg_g", 10)
+            local bgB = KV.Config:Get("color_bg_b", 25)
+            draw.RoundedBox(16, 0, 0, w, h, Color(bgR, bgG, bgB, alpha))
+            draw.RoundedBox(16, 0, 0, w, 40, Color(KV.Config:Get("color_title_r", 60), KV.Config:Get("color_title_g", 30), KV.Config:Get("color_title_b", 80), alpha))
+            draw.RoundedBox(16, 0, 0, w, 1, Color(KV.Config:Get("color_accent_r", 160), KV.Config:Get("color_accent_g", 80), KV.Config:Get("color_accent_b", 200), 60))
+            draw.RoundedBox(16, 3, 3, w-6, h-6, Color(160, 80, 200, 10))
+        end
+
+        menuFrame:SetAlpha(0)
+        timer.Simple(0.05, function()
+            if IsValid(menuFrame) then
+                KV.Main:AnimatePanel(menuFrame, 0, 255, 0.7, 1, 0.3)
+            end
+        end)
+
+        local title = vgui.Create("DLabel", menuFrame)
+        title:SetPos(15, 8)
+        title:SetSize(200, 24)
+        title:SetText("🌸 KULTURNIY")
+        title:SetFont(KV.Config:Get("font", "DermaDefault"))
+        title:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+
+        local closeBtn = vgui.Create("DButton", menuFrame)
+        closeBtn:SetPos(580, 6)
+        closeBtn:SetSize(28, 28)
+        closeBtn:SetText("✕")
+        closeBtn:SetFont("DermaDefaultBold")
+        closeBtn:SetTextColor(Color(255, 200, 200))
+        closeBtn.Paint = function(self, w, h)
+            draw.RoundedBox(8, 0, 0, w, h, Color(80, 30, 40, 160))
+        end
+        closeBtn.DoClick = function()
+            if IsValid(menuFrame) then
+                KV.Main:AnimatePanel(menuFrame, 255, 0, 1, 0.7, 0.2, function()
+                    if IsValid(menuFrame) then
+                        menuFrame:Close()
+                        menuFrame = nil
+                    end
+                end)
+            end
+            KV.Config:Set("enabled", false)
+            KV.Audio:PlayClick()
+        end
+
+        local minBtn = vgui.Create("DButton", menuFrame)
+        minBtn:SetPos(546, 6)
+        minBtn:SetSize(28, 28)
+        minBtn:SetText("—")
+        minBtn:SetFont("DermaDefaultBold")
+        minBtn:SetTextColor(Color(200, 200, 220))
+        minBtn.Paint = function(self, w, h)
+            draw.RoundedBox(8, 0, 0, w, h, Color(50, 40, 70, 160))
+        end
+        minBtn.DoClick = function()
+            if IsValid(menuFrame) then
+                local x, y = menuFrame:GetPos()
+                KV.Config:Set("window_x", x)
+                KV.Config:Set("window_y", y)
+                KV.Main:AnimatePanel(menuFrame, 255, 0, 1, 0.7, 0.2, function()
+                    if IsValid(menuFrame) then
+                        menuFrame:Close()
+                        menuFrame = nil
+                    end
+                    KV.Main:CreateMinimizedBar()
+                end)
+            end
+            KV.Audio:PlayClick()
+        end
+
+        local dragPanel = vgui.Create("DPanel", menuFrame)
+        dragPanel:SetPos(0, 0)
+        dragPanel:SetSize(540, 40)
+        dragPanel.Paint = function() end
+        dragPanel:SetMouseInputEnabled(true)
+        dragPanel:SetDrag(true)
+        dragPanel.Drag = function(self, x, y)
+            if IsValid(menuFrame) then
+                local newX = math.max(0, math.min(ScrW() - menuFrame:GetWide(), x))
+                local newY = math.max(0, math.min(ScrH() - menuFrame:GetTall(), y))
+                menuFrame:SetPos(newX, newY)
+                KV.Config:Set("window_x", newX)
+                KV.Config:Set("window_y", newY)
+            end
+        end
+
+        KV.Main:CreateContent()
+
+        menuFrame.OnClose = function()
+            if IsValid(menuFrame) then
+                local x, y = menuFrame:GetPos()
+                KV.Config:Set("window_x", x)
+                KV.Config:Set("window_y", y)
+            end
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 11: КОНТЕНТ
+    -- =====================================================
+    function KV.Main:CreateContent()
+        if not IsValid(menuFrame) then return end
+
+        local tabs = {
+            {"🏠", "Главная", "home"},
+            {"🎨", "Визуалы", "visual"},
+            {"🔊", "Звуки", "audio"},
+            {"🎨", "Цвета", "colors"},
+            {"❄️", "Эффекты", "effects"},
+            {"🔫", "Оружие", "weapon"},
+            {"🔤", "Шрифты", "fonts"},
+            {"🚀", "FPS", "performance"},
+        }
+
+        local tabY = 8
+        local tabPanels = {}
+
+        local tabPanel = vgui.Create("DPanel", menuFrame)
+        tabPanel:SetPos(10, 45)
+        tabPanel:SetSize(120, 480)
+        tabPanel.Paint = function(self, w, h)
+            draw.RoundedBox(12, 0, 0, w, h, Color(20, 15, 30, 120))
+        end
+
+        for i, tab in ipairs(tabs) do
+            local btn = vgui.Create("DButton", tabPanel)
+            btn:SetPos(4, tabY)
+            btn:SetSize(112, 28)
+            btn:SetText(tab[1] .. " " .. tab[2])
+            btn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            btn:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+            btn.Paint = function(self, w, h)
+                local accentR = KV.Config:Get("color_accent_r", 160)
+                local accentG = KV.Config:Get("color_accent_g", 80)
+                local accentB = KV.Config:Get("color_accent_b", 200)
+                draw.RoundedBox(8, 0, 0, w, h, Color(accentR, accentG, accentB, 20))
+                if currentTab == tab[3] then
+                    draw.RoundedBox(8, 0, 0, w, h, Color(accentR, accentG, accentB, 80))
+                    draw.RoundedBox(8, 2, 2, w-4, h-4, Color(accentR, accentG, accentB, 30))
+                elseif self:IsHovered() then
+                    draw.RoundedBox(8, 0, 0, w, h, Color(accentR, accentG, accentB, 40))
+                end
+                draw.RoundedBox(8, 0, 0, w, h, Color(accentR, accentG, accentB, 15))
+            end
+            btn.DoClick = function()
+                currentTab = tab[3]
+                for key, panel in pairs(tabPanels) do
+                    if IsValid(panel) then
+                        panel:SetVisible(key == currentTab)
+                    end
+                end
+                KV.Audio:PlayClick()
+            end
+            tabY = tabY + 32
+            tabs[i].btn = btn
+        end
+
+        local function createTabPanel(id, createFunc)
+            local panel = vgui.Create("DPanel", menuFrame)
+            panel:SetPos(140, 45)
+            panel:SetSize(470, 480)
+            panel.Paint = function(self, w, h)
+                draw.RoundedBox(12, 0, 0, w, h, Color(20, 15, 30, 120))
+                draw.RoundedBox(12, 1, 1, w-2, h-2, Color(KV.Config:Get("color_accent_r", 160), KV.Config:Get("color_accent_g", 80), KV.Config:Get("color_accent_b", 200), 15))
+            end
+            panel:SetVisible(id == currentTab)
+            tabPanels[id] = panel
+            createFunc(panel)
+        end
+
+        createTabPanel("home", function(p) KV.Main:CreateHomePanel(p) end)
+        createTabPanel("visual", function(p) KV.Main:CreateVisualPanel(p) end)
+        createTabPanel("audio", function(p) KV.Main:CreateAudioPanel(p) end)
+        createTabPanel("colors", function(p) KV.Main:CreateColorsPanel(p) end)
+        createTabPanel("effects", function(p) KV.Main:CreateEffectsPanel(p) end)
+        createTabPanel("weapon", function(p) KV.Main:CreateWeaponPanel(p) end)
+        createTabPanel("fonts", function(p) KV.Main:CreateFontsPanel(p) end)
+        createTabPanel("performance", function(p) KV.Main:CreatePerformancePanel(p) end)
+    end
+
+    -- =====================================================
+    -- ВКЛАДКИ (СОКРАЩЕННО)
+    -- =====================================================
+    function KV.Main:CreateHomePanel(panel)
+        local y = 6
+        local font = KV.Config:Get("font", "DermaDefault")
+
+        local art = [[
+    ⠀⠀⠀⢰⠶⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠶⠲⣄⠀
+    ⠀⣠⡟⠀⠈⠙⢦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⡶⣦⣀⠾⠋⠁⠀⠀⢽⡄
+    ⠀⡿⠀⠀⠀⠀⠀⠉⠷⣄⣀⣤⠤⠤⠤⢤⣷⡀⠙⢷⣠⠞⠉⠀⠀⠀⡇
+    ⢰⡇⠀⠀⠀⠀⠀⠀⠀⠉⠳⣄⠀⠀⠀⠀⠈⠁⠀⠀⣹⣦⠀⣠⡞⠁⠀⡗
+    ⣾⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀⠀⠀⠀⠀⠀⠀⠘⣻⠇⠀⠀⠀⠀⣏
+    ⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡇
+    ⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠂
+    ⢿⠀⠀⠀⠀⣤⣤⣤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣤⣤⣤⡀⣸⠇⠀
+    ⠘⣇⠀⠀⠀⠀⠉⠉⠛⠛⢿⣶⣦⠀⠀⠀⢴⣾⣟⣛⡋⠋⠉⠁⣴⠏⠀⠀
+    ⢀⣀⠙⢷⡄⠀⠀⣀⣤⣶⣾⠿⠋⠁⠀⢴⠶⠶⠄⠉⠙⠻⠿⣿⣷⣶⡄⡴
+    ⢸⡍⠉⠉⠉⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⣬⠷⣆⣠⡤
+    ⠈⠻⣆⡀⠶⢻⣇⡴⠖⠀⠀⠀⣴⡀⣀⡴⠚⠳⠦⣤⣤⠾⠀⠀⠘⠟⠋⠀
+        ]]
+
+        local artLabel = vgui.Create("DLabel", panel)
+        artLabel:SetPos(10, y)
+        artLabel:SetSize(430, 160)
+        artLabel:SetText(art)
+        artLabel:SetFont("DermaDefault")
+        artLabel:SetTextColor(Color(KV.Config:Get("color_accent_r", 160), KV.Config:Get("color_accent_g", 80), KV.Config:Get("color_accent_b", 200)))
+        y = y + 170
+
+        local version = vgui.Create("DLabel", panel)
+        version:SetPos(0, y)
+        version:SetSize(430, 18)
+        version:SetText("Версия: v18.0")
+        version:SetFont(font)
+        version:SetTextColor(Color(180, 160, 190))
+        version:SetContentAlignment(5)
+        y = y + 25
+
+        local date = vgui.Create("DLabel", panel)
+        date:SetPos(0, y)
+        date:SetSize(430, 18)
+        date:SetText("Дата: 01.08.2026")
+        date:SetFont(font)
+        date:SetTextColor(Color(180, 160, 190))
+        date:SetContentAlignment(5)
+        y = y + 25
+
+        local author = vgui.Create("DLabel", panel)
+        author:SetPos(0, y)
+        author:SetSize(430, 18)
+        author:SetText("Автор: kulturniy :3")
+        author:SetFont(font)
+        author:SetTextColor(Color(180, 160, 190))
+        author:SetContentAlignment(5)
+        y = y + 25
+
+        local supportBtn = vgui.Create("DButton", panel)
+        supportBtn:SetPos(125, y + 10)
+        supportBtn:SetSize(180, 30)
+        supportBtn:SetText("💖 Поддержать")
+        supportBtn:SetFont(font)
+        supportBtn:SetTextColor(Color(200, 200, 220))
+        supportBtn.Paint = function(self, w, h)
+            local accentR = KV.Config:Get("color_accent_r", 160)
+            local accentG = KV.Config:Get("color_accent_g", 80)
+            local accentB = KV.Config:Get("color_accent_b", 200)
+            draw.RoundedBox(10, 0, 0, w, h, Color(accentR, accentG, accentB, 80))
+            if self:IsHovered() then
+                draw.RoundedBox(10, 0, 0, w, h, Color(accentR, accentG, accentB, 150))
+            end
+        end
+        supportBtn.DoClick = function()
+            KV.Main:ShowSupport()
+            KV.Audio:PlayClick()
+        end
+    end
+
+    function KV.Main:CreateVisualPanel(panel)
+        local y = 4
+
+        local skyLabel = vgui.Create("DLabel", panel)
+        skyLabel:SetPos(0, y)
+        skyLabel:SetSize(180, 16)
+        skyLabel:SetText("🌤 Небо:")
+        skyLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        skyLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 20
+
+        for i, preset in ipairs(KV.SkyPresets) do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetPos((i-1) % 5 * 36, y + math.floor((i-1) / 5) * 28)
+            btn:SetSize(34, 24)
+            btn:SetText("")
+            btn.Paint = function(self, w, h)
+                draw.RoundedBox(6, 0, 0, w, h, Color(preset.r, preset.g, preset.b, 200))
+                if KV.Config:Get("sky_preset", 4) == i then
+                    draw.RoundedBox(6, 2, 2, w-4, h-4, Color(255, 255, 255, 60))
+                end
+            end
+            btn.DoClick = function()
+                KV.Main:ApplySkyPreset(i)
+                KV.Audio:PlayClick()
+            end
+            y = y + 1
+        end
+        y = y + 32
+
+        KV.Main:CreateSoftSlider(panel, "FOV", 0, y, 60, 120, KV.Config:Get("fov", 90), function(val) KV.Visual:SetFOV(val) end, 0)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Небо R", 0, y, 0, 255, KV.Config:Get("sky_r", 135), function(val) KV.Visual:UpdateSky(val, KV.Config:Get("sky_g"), KV.Config:Get("sky_b")) end)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Небо G", 0, y, 0, 255, KV.Config:Get("sky_g", 206), function(val) KV.Visual:UpdateSky(KV.Config:Get("sky_r"), val, KV.Config:Get("sky_b")) end)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Небо B", 0, y, 0, 255, KV.Config:Get("sky_b", 235), function(val) KV.Visual:UpdateSky(KV.Config:Get("sky_r"), KV.Config:Get("sky_g"), val) end)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Длина рук", 0, y, 0.5, 2.0, KV.Config:Get("arms_len", 1.0), function(val) KV.Visual:UpdateArms(val) end, 0.01)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Размытие", 0, y, 0, 1, KV.Config:Get("texture_blur", 0.5), function(val) KV.Visual:ApplyTextureBlur(val) end, 0.01)
+        y = y + 32
+
+        local crossList = {"dot", "cross", "circle", "check", "star"}
+        local crossNames = {"Точка", "Крест", "Круг", "Чека", "Звезда"}
+        for i, name in ipairs(crossNames) do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetPos(0 + (i-1)*34, y)
+            btn:SetSize(32, 24)
+            btn:SetText(name)
+            btn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            btn.Paint = function(self, w, h)
+                local accentR = KV.Config:Get("color_accent_r", 160)
+                local accentG = KV.Config:Get("color_accent_g", 80)
+                local accentB = KV.Config:Get("color_accent_b", 200)
+                draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+            end
+            btn.DoClick = function() KV.Config:Set("crosshair", crossList[i]) KV.Audio:PlayClick() end
+        end
+    end
+
+    function KV.Main:CreateAudioPanel(panel)
+        local y = 4
+        local hitList = {"meow", "fart", "moan", "kiss"}
+        local hitNames = {"Мяу", "Пердёж", "Стон", "Поцелуй"}
+        for i, name in ipairs(hitNames) do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetPos(0 + (i-1)*42, y)
+            btn:SetSize(40, 24)
+            btn:SetText(name)
+            btn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            btn.Paint = function(self, w, h)
+                local accentR = KV.Config:Get("color_accent_r", 160)
+                local accentG = KV.Config:Get("color_accent_g", 80)
+                local accentB = KV.Config:Get("color_accent_b", 200)
+                draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+            end
+            btn.DoClick = function()
+                KV.Config:Set("hit_sound", hitList[i])
+                KV.Audio:PlayHitSound(hitList[i])
+            end
+        end
+        y = y + 30
+        KV.Main:CreateSoftSlider(panel, "Громкость попаданий", 0, y, 0, 1, KV.Config:Get("hit_vol", 0.5), function(val) KV.Config:Set("hit_vol", val) end, 0.01)
+        y = y + 32
+
+        local loadBtn = vgui.Create("DButton", panel)
+        loadBtn:SetPos(0, y)
+        loadBtn:SetSize(180, 26)
+        loadBtn:SetText("📁 Загрузить звук")
+        loadBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+        loadBtn.Paint = function(self, w, h)
+            local accentR = KV.Config:Get("color_accent_r", 160)
+            local accentG = KV.Config:Get("color_accent_g", 80)
+            local accentB = KV.Config:Get("color_accent_b", 200)
+            draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+        end
+        loadBtn.DoClick = function()
+            vgui.OpenFileDialog("Открыть звук", "*.mp3;*.wav", false, function(fullPath)
+                if fullPath then KV.Audio:LoadCustomSound(fullPath) end
+            end)
+        end
+        y = y + 32
+
+        local clickList = {"soft", "tap", "bubble", "whisper"}
+        local clickNames = {"Мягкий", "Тап", "Пузырёк", "Шёпот"}
+        for i, name in ipairs(clickNames) do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetPos(0 + (i-1)*42, y)
+            btn:SetSize(40, 24)
+            btn:SetText(name)
+            btn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            btn.Paint = function(self, w, h)
+                local accentR = KV.Config:Get("color_accent_r", 160)
+                local accentG = KV.Config:Get("color_accent_g", 80)
+                local accentB = KV.Config:Get("color_accent_b", 200)
+                draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+            end
+            btn.DoClick = function()
+                KV.Config:Set("click_sound", clickList[i])
+                KV.Audio:PlayClick()
+            end
+        end
+        y = y + 30
+        KV.Main:CreateSoftSlider(panel, "Громкость кликов", 0, y, 0, 1, KV.Config:Get("click_vol", 0.3), function(val) KV.Config:Set("click_vol", val) end, 0.01)
+    end
+
+    function KV.Main:CreateColorsPanel(panel)
+        local y = 4
+
+        local themeLabel = vgui.Create("DLabel", panel)
+        themeLabel:SetPos(0, y)
+        themeLabel:SetSize(180, 16)
+        themeLabel:SetText("🎨 Темы (30+):")
+        themeLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        themeLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 20
+
+        local themeKeys = {"dark", "light", "pink", "mint", "fire", "purple", "ocean", "forest", "sunset", "aurora", "desert", "meadow", "neon", "cyber", "retro", "candy", "vaporwave", "synthwave", "warm", "peach", "caramel", "cinnamon", "ice", "frost", "arctic", "midnight", "void", "shadow", "rainbow", "galaxy", "rose", "lavender"}
+
+        local gridSize = 6
+        for i, key in ipairs(themeKeys) do
+            local theme = KV.Themes[key]
+            if theme then
+                local btn = vgui.Create("DButton", panel)
+                local col = (i-1) % gridSize
+                local row = math.floor((i-1) / gridSize)
+                btn:SetPos(col * 30, y + row * 28)
+                btn:SetSize(28, 24)
+                btn:SetText("")
+                btn.Paint = function(self, w, h)
+                    draw.RoundedBox(6, 0, 0, w, h, Color(theme.bg[1], theme.bg[2], theme.bg[3], 200))
+                    draw.RoundedBox(6, 2, 2, w-4, h-4, Color(theme.accent[1], theme.accent[2], theme.accent[3], 100))
+                    if KV.Config:Get("theme", "dark") == key then
+                        draw.RoundedBox(6, 2, 2, w-4, h-4, Color(255, 255, 255, 50))
+                    end
+                end
+                btn.DoClick = function()
+                    KV.Main:ApplyTheme(key)
+                    KV.Audio:PlayClick()
+                end
+                y = y + 1
+            end
+        end
+        y = y + 32
+
+        KV.Main:CreateSoftSlider(panel, "Прозрачность", 0, y, 0, 255, KV.Config:Get("window_alpha", 180), function(val)
+            KV.Config:Set("window_alpha", val)
+            KV.Main:UpdateColors()
+        end, 0)
+        y = y + 32
+
+        KV.Main:CreateSoftSlider(panel, "Акцент R", 0, y, 0, 255, KV.Config:Get("color_accent_r", 160), function(val) KV.Config:Set("color_accent_r", val) KV.Main:UpdateColors() end)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Акцент G", 0, y, 0, 255, KV.Config:Get("color_accent_g", 80), function(val) KV.Config:Set("color_accent_g", val) KV.Main:UpdateColors() end)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Акцент B", 0, y, 0, 255, KV.Config:Get("color_accent_b", 200), function(val) KV.Config:Set("color_accent_b", val) KV.Main:UpdateColors() end)
+
+        local resetBtn = vgui.Create("DButton", panel)
+        resetBtn:SetPos(0, y + 8)
+        resetBtn:SetSize(180, 26)
+        resetBtn:SetText("🔄 Сбросить")
+        resetBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+        resetBtn:SetTextColor(Color(200, 200, 220))
+        resetBtn.Paint = function(self, w, h)
+            local accentR = KV.Config:Get("color_accent_r", 160)
+            local accentG = KV.Config:Get("color_accent_g", 80)
+            local accentB = KV.Config:Get("color_accent_b", 200)
+            draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+        end
+        resetBtn.DoClick = function()
+            KV.Main:ApplyTheme("dark")
+            KV.Audio:PlayClick()
+            local parent = panel:GetParent()
+            if IsValid(parent) then
+                parent:Clear()
+                KV.Main:CreateColorsPanel(parent)
+            end
+        end
+    end
+
+    function KV.Main:CreateEffectsPanel(panel)
+        local y = 4
+
+        local effectLabel = vgui.Create("DLabel", panel)
+        effectLabel:SetPos(0, y)
+        effectLabel:SetSize(180, 16)
+        effectLabel:SetText("❄️ Эффекты:")
+        effectLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        effectLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 20
+
+        local effectKeys = {"snow", "rain", "leaves", "sakura", "stars", "fire", "water", "wind", "magic", "autumn"}
+        for i, key in ipairs(effectKeys) do
+            local data = effectData[key]
+            if data then
+                local btn = vgui.Create("DButton", panel)
+                btn:SetPos((i-1) % 5 * 36, y + math.floor((i-1) / 5) * 28)
+                btn:SetSize(34, 24)
+                btn:SetText("")
+                btn.Paint = function(self, w, h)
+                    draw.RoundedBox(6, 0, 0, w, h, Color(data.color[1], data.color[2], data.color[3], 80))
+                    if KV.Config:Get("effect", "snow") == key then
+                        draw.RoundedBox(6, 2, 2, w-4, h-4, Color(255, 255, 255, 60))
+                    end
+                end
+                btn.DoClick = function()
+                    KV.Effects:SetEffect(key)
+                    KV.Audio:PlayClick()
+                end
+                y = y + 1
+            end
+        end
+        y = y + 32
+
+        KV.Main:CreateSoftSlider(panel, "Скорость", 0, y, 0.1, 3.0, KV.Config:Get("effect_speed", 1.5), function(val) KV.Effects:SetSpeed(val) end, 0.1)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Плотность", 0, y, 0.1, 2.0, KV.Config:Get("effect_density", 1.5), function(val) KV.Effects:SetDensity(val) end, 0.1)
+        y = y + 32
+        KV.Main:CreateSoftSlider(panel, "Размер частиц", 0, y, 0.2, 2.0, KV.Config:Get("effect_size", 1.0), function(val) KV.Effects:SetSize(val) end, 0.1)
+    end
+
+    function KV.Main:CreateWeaponPanel(panel)
+        local y = 4
+
+        local skinLabel = vgui.Create("DLabel", panel)
+        skinLabel:SetPos(0, y)
+        skinLabel:SetSize(450, 18)
+        skinLabel:SetText("🎨 Скины оружия (на всё в инвентаре):")
+        skinLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        skinLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 22
+
+        local skinKeys = {"default", "cyber", "galactic", "gold", "pink", "neon", "ice", "fire", "cosmic"}
+        for i, key in ipairs(skinKeys) do
+            local skin = KV.Weapon.skins[key]
+            if skin then
+                local btn = vgui.Create("DButton", panel)
+                btn:SetPos((i-1) % 3 * 60, y + math.floor((i-1) / 3) * 30)
+                btn:SetSize(55, 26)
+                btn:SetText("")
+                btn.Paint = function(self, w, h)
+                    draw.RoundedBox(6, 0, 0, w, h, Color(skin.color[1], skin.color[2], skin.color[3], 200))
+                    if KV.Config:Get("weapon_skin", "default") == key then
+                        draw.RoundedBox(6, 2, 2, w-4, h-4, Color(255, 255, 255, 80))
+                    end
+                end
+                btn.DoClick = function()
+                    KV.Weapon:ApplySkinToAll(key)
+                    KV.Audio:PlayClick()
+                end
+                y = y + 1
+            end
+        end
+        y = y + 36
+
+        local charmLabel = vgui.Create("DLabel", panel)
+        charmLabel:SetPos(0, y)
+        charmLabel:SetSize(450, 18)
+        charmLabel:SetText("💎 Аксессуары (на всё в инвентаре):")
+        charmLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        charmLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 22
+
+        local charmKeys = {"none", "chain", "heart", "star", "skull", "crystal", "flame", "moon", "sword"}
+        for i, key in ipairs(charmKeys) do
+            local charm = KV.Weapon.charms[key]
+            if charm then
+                local btn = vgui.Create("DButton", panel)
+                btn:SetPos((i-1) % 3 * 60, y + math.floor((i-1) / 3) * 30)
+                btn:SetSize(55, 26)
+                btn:SetText("")
+                btn.Paint = function(self, w, h)
+                    draw.RoundedBox(6, 0, 0, w, h, Color(100, 80, 120, 180))
+                    if KV.Config:Get("weapon_charm", "none") == key then
+                        draw.RoundedBox(6, 2, 2, w-4, h-4, Color(255, 255, 255, 80))
+                    end
+                end
+                btn.DoClick = function()
+                    KV.Weapon:ApplyCharmToAll(key)
+                    KV.Audio:PlayClick()
+                end
+                y = y + 1
+            end
+        end
+        y = y + 36
+
+        local info = vgui.Create("DLabel", panel)
+        info:SetPos(0, y)
+        info:SetSize(450, 40)
+        info:SetText("💡 Скины и брелки применяются ко ВСЕМУ оружию в инвентаре.\nПоддерживается MK_9 и любое другое оружие.")
+        info:SetFont(KV.Config:Get("font", "DermaDefault"))
+        info:SetTextColor(Color(150, 140, 160))
+        info:SetWrap(true)
+    end
+
+    function KV.Main:CreateFontsPanel(panel)
+        local y = 4
+
+        local label = vgui.Create("DLabel", panel)
+        label:SetPos(0, y)
+        label:SetSize(180, 16)
+        label:SetText("🔤 Выбери шрифт")
+        label:SetFont(KV.Config:Get("font", "DermaDefault"))
+        label:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        y = y + 20
+
+        local fontList = {
+            { name = "Стандартный", id = "DermaDefault" },
+            { name = "🌸 Пиксельный", id = "Trebuchet24" },
+            { name = "🖋️ Каллиграфический", id = "Segoe Script" },
+            { name = "⚡ Неоновый", id = "Impact" },
+            { name = "🏰 Готический", id = "Lucida Blackletter" },
+            { name = "🚀 Футуристический", id = "Arial Black" },
+            { name = "📝 Кириллический", id = "Arial" },
+            { name = "💻 Моноширинный", id = "Lucida Console" },
+            { name = "🎨 Художественный", id = "Comic Sans MS" },
+            { name = "🌊 Волновой", id = "Verdana" },
+        }
+
+        for _, font in ipairs(fontList) do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetPos(0, y)
+            btn:SetSize(180, 24)
+            btn:SetText(font.name)
+            btn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            btn.Paint = function(self, w, h)
+                local accentR = KV.Config:Get("color_accent_r", 160)
+                local accentG = KV.Config:Get("color_accent_g", 80)
+                local accentB = KV.Config:Get("color_accent_b", 200)
+                if KV.Config:Get("font", "DermaDefault") == font.id then
+                    draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 80))
+                else
+                    draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 30))
+                end
+            end
+            btn.DoClick = function()
+                KV.Main:ApplyFont(font.id)
+                KV.Audio:PlayClick()
+            end
+            y = y + 28
+        end
+    end
+
+    function KV.Main:CreatePerformancePanel(panel)
+        local y = 4
+
+        local fpsDisplay = vgui.Create("DLabel", panel)
+        fpsDisplay:SetPos(0, y)
+        fpsDisplay:SetSize(180, 16)
+        fpsDisplay:SetText("📊 FPS: 0")
+        fpsDisplay:SetFont(KV.Config:Get("font", "DermaDefault"))
+        fpsDisplay:SetTextColor(Color(150, 200, 150))
+        y = y + 20
+
+        local unlockBtn = vgui.Create("DButton", panel)
+        unlockBtn:SetPos(0, y)
+        unlockBtn:SetSize(180, 26)
+        local isUnlocked = KV.Config:Get("fps_unlock", false)
+        unlockBtn:SetText(isUnlocked and "🔓 FPS разблокирован" or "🔒 FPS заблокирован")
+        unlockBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+        unlockBtn.Paint = function(self, w, h)
+            local accentR = KV.Config:Get("color_accent_r", 160)
+            local accentG = KV.Config:Get("color_accent_g", 80)
+            local accentB = KV.Config:Get("color_accent_b", 200)
+            draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 60))
+            if self:IsHovered() then
+                draw.RoundedBox(6, 0, 0, w, h, Color(accentR, accentG, accentB, 100))
+            end
+        end
+        unlockBtn.DoClick = function()
+            local newState = not KV.Config:Get("fps_unlock", false)
+            local limit = KV.Config:Get("fps_limit", 0)
+            KV.Main:ApplyFPSUnlock(newState, limit)
+            unlockBtn:SetText(newState and "🔓 FPS разблокирован" or "🔒 FPS заблокирован")
+            KV.Audio:PlayClick()
+        end
+        y = y + 32
+
+        local limitLabel = vgui.Create("DLabel", panel)
+        limitLabel:SetPos(0, y)
+        limitLabel:SetSize(180, 16)
+        limitLabel:SetText("🎯 Лимит FPS (0 = ∞)")
+        limitLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        limitLabel:SetTextColor(Color(200, 180, 220))
+        y = y + 18
+
+        local limitSlider = vgui.Create("DNumSlider", panel)
+        limitSlider:SetPos(0, y)
+        limitSlider:SetSize(180, 18)
+        limitSlider:SetMin(0)
+        limitSlider:SetMax(1000)
+        limitSlider:SetDecimals(0)
+        limitSlider:SetText("")
+        limitSlider:SetValue(KV.Config:Get("fps_limit", 0))
+        limitSlider.OnValueChanged = function(val)
+            local rounded = math.floor(val + 0.5)
+            KV.Config:Set("fps_limit", rounded)
+            if KV.Config:Get("fps_unlock", false) then
+                RunConsoleCommand("fps_max", tostring(rounded))
+            end
+            KV.Audio:PlayClick()
+        end
+
+        local function UpdateFPSDisplay()
+            if not IsValid(fpsDisplay) then return end
+            local currentFPS = 1 / FrameTime()
+            local smoothFPS = currentFPS
+            if KV.Main.smoothFPS then
+                KV.Main.smoothFPS = KV.Main.smoothFPS * 0.7 + currentFPS * 0.3
+                smoothFPS = KV.Main.smoothFPS
+            else
+                KV.Main.smoothFPS = currentFPS
+            end
+            fpsDisplay:SetText("📊 FPS: " .. math.floor(smoothFPS + 0.5))
+            timer.Simple(0.3, UpdateFPSDisplay)
+        end
+        UpdateFPSDisplay()
+    end
+
+    -- =====================================================
+    -- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    -- =====================================================
+    function KV.Main:CreateSoftSlider(parent, text, x, y, min, max, value, onChange, decimals)
+        decimals = decimals or 0
+
+        local container = vgui.Create("DPanel", parent)
+        container:SetPos(x, y)
+        container:SetSize(180, 30)
+        container.Paint = function() end
+
+        local label = vgui.Create("DLabel", container)
+        label:SetPos(0, 0)
+        label:SetSize(80, 16)
+        label:SetText(text)
+        label:SetFont(KV.Config:Get("font", "DermaDefault"))
+        label:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        label:SizeToContents()
+
+        local slider = vgui.Create("DScrollBar", container)
+        slider:SetPos(0, 18)
+        slider:SetSize(140, 8)
+        slider:SetMin(min)
+        slider:SetMax(max)
+        slider:SetValue(value)
+        slider:SetDecimals(decimals)
+        slider:SetWide(8)
+
+        local accentR = KV.Config:Get("color_accent_r", 160)
+        local accentG = KV.Config:Get("color_accent_g", 80)
+        local accentB = KV.Config:Get("color_accent_b", 200)
+
+        slider.Paint = function(self, w, h)
+            draw.RoundedBox(4, 0, 0, w, h, Color(50, 40, 60, 200))
+            local percent = (self:GetValue() - self:GetMin()) / (self:GetMax() - self:GetMin())
+            local filled = percent * w
+            local r = math.Clamp(accentR - 40, 0, 255)
+            local g = math.Clamp(accentG - 20, 0, 255)
+            local b = math.Clamp(accentB - 30, 0, 255)
+            draw.RoundedBox(4, 0, 0, filled, h, Color(r, g, b, 220))
+            draw.RoundedBox(4, 0, 0, filled, h, Color(accentR, accentG, accentB, 80))
+
+            local knobX = filled
+            local knobY = h / 2
+            local knobRadius = 6
+            draw.RoundedBox(knobRadius, knobX - knobRadius + 1, knobY - knobRadius + 1, knobRadius * 2, knobRadius * 2, Color(0, 0, 0, 80))
+            local r2 = math.Clamp(accentR + 60, 0, 255)
+            local g2 = math.Clamp(accentG + 50, 0, 255)
+            local b2 = math.Clamp(accentB + 55, 0, 255)
+            draw.RoundedBox(knobRadius, knobX - knobRadius, knobY - knobRadius, knobRadius * 2, knobRadius * 2, Color(r2, g2, b2, 240))
+            draw.RoundedBox(knobRadius - 1, knobX - knobRadius + 2, knobY - knobRadius + 2, knobRadius - 1, knobRadius - 1, Color(255, 200, 255, 120))
+        end
+
+        local valueLabel = vgui.Create("DLabel", container)
+        valueLabel:SetPos(145, 16)
+        valueLabel:SetSize(35, 16)
+        valueLabel:SetText(string.format("%." .. decimals .. "f", value))
+        valueLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        valueLabel:SetTextColor(Color(KV.Config:Get("color_text_r", 220), KV.Config:Get("color_text_g", 200), KV.Config:Get("color_text_b", 230)))
+        valueLabel:SetContentAlignment(5)
+
+        slider.OnValueChanged = function(val)
+            local rounded = tonumber(string.format("%." .. decimals .. "f", val))
+            valueLabel:SetText(string.format("%." .. decimals .. "f", rounded))
+            onChange(rounded)
+            KV.Audio:PlayClick()
+        end
+
+        return slider
+    end
+
+    function KV.Main:ApplyFont(fontId)
+        KV.Config:Set("font", fontId)
+        if IsValid(menuFrame) then
+            local wasOpen = IsValid(menuFrame)
+            if wasOpen then
+                menuFrame:Close()
+                menuFrame = nil
+                KV.Main:OpenCustomWindow()
+            end
+        end
+    end
+
+    function KV.Main:UpdateColors()
+        if IsValid(menuFrame) then
+            menuFrame:SetAlpha(KV.Config:Get("window_alpha", 180))
+        end
+        if IsValid(minimizedBar) then
+            minimizedBar:SetAlpha(KV.Config:Get("window_alpha", 180))
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 12: ПОДДЕРЖКА АВТОРА
+    -- =====================================================
+    function KV.Main:ShowSupport()
+        if KV.Config:Get("support_done", false) then return end
+        if KV.Config:Get("support_shown", false) then return end
+        KV.Config:Set("support_shown", true)
+
+        local frame = vgui.Create("DFrame")
+        frame:SetSize(420, 260)
+        frame:SetTitle("💖 Поддержи автора")
+        frame:SetDraggable(true)
+        frame:ShowCloseButton(false)
+        frame:Center()
+        frame:MakePopup()
+        frame.Paint = function(self, w, h)
+            draw.RoundedBox(16, 0, 0, w, h, Color(20, 15, 30, 240))
+            draw.RoundedBox(16, 0, 0, w, 35, Color(60, 30, 80, 220))
+        end
+
+        local label = vgui.Create("DLabel", frame)
+        label:SetPos(20, 50)
+        label:SetSize(380, 35)
+        label:SetText("🌸 Перейди по обеим ссылкам:")
+        label:SetFont(KV.Config:Get("font", "DermaDefault"))
+        label:SetTextColor(Color(220, 200, 230))
+        label:SetContentAlignment(5)
+        label:SetWrap(true)
+
+        local tgBtn = vgui.Create("DButton", frame)
+        tgBtn:SetPos(40, 100)
+        tgBtn:SetSize(150, 35)
+        tgBtn:SetText("📱 Telegram")
+        tgBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+        tgBtn:SetTextColor(Color(200, 200, 220))
+        tgBtn.Paint = function(self, w, h)
+            draw.RoundedBox(10, 0, 0, w, h, Color(40, 80, 140, 180))
+            if self.visited then
+                draw.RoundedBox(10, 0, 0, w, h, Color(40, 180, 80, 120))
+            end
+        end
+        tgBtn.visited = false
+        tgBtn.DoClick = function()
+            gui.OpenURL("https://t.me/kulturniyVisual")
+            tgBtn.visited = true
+            KV.Audio:PlayClick()
+            KV.Main:CheckSupportCompletion(frame)
+        end
+
+        local dcBtn = vgui.Create("DButton", frame)
+        dcBtn:SetPos(230, 100)
+        dcBtn:SetSize(150, 35)
+        dcBtn:SetText("🎮 Discord")
+        dcBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+        dcBtn:SetTextColor(Color(200, 200, 220))
+        dcBtn.Paint = function(self, w, h)
+            draw.RoundedBox(10, 0, 0, w, h, Color(80, 40, 120, 180))
+            if self.visited then
+                draw.RoundedBox(10, 0, 0, w, h, Color(40, 180, 80, 120))
+            end
+        end
+        dcBtn.visited = false
+        dcBtn.DoClick = function()
+            gui.OpenURL("https://discord.gg/AqKvBWm7N")
+            dcBtn.visited = true
+            KV.Audio:PlayClick()
+            KV.Main:CheckSupportCompletion(frame)
+        end
+
+        local statusLabel = vgui.Create("DLabel", frame)
+        statusLabel:SetPos(20, 150)
+        statusLabel:SetSize(380, 30)
+        statusLabel:SetText("⏳ Ожидание...")
+        statusLabel:SetFont(KV.Config:Get("font", "DermaDefault"))
+        statusLabel:SetTextColor(Color(180, 160, 190))
+        statusLabel:SetContentAlignment(5)
+        frame.statusLabel = statusLabel
+
+        frame.OnClose = function()
+            if not KV.Config:Get("support_done", false) then return true end
+        end
+
+        frame.tgBtn = tgBtn
+        frame.dcBtn = dcBtn
+        frame.statusLabel = statusLabel
+
+        timer.Create("KV_SupportCheck", 3, 0, function()
+            if IsValid(frame) then
+                KV.Main:CheckSupportCompletion(frame)
+            else
+                timer.Remove("KV_SupportCheck")
+            end
+        end)
+    end
+
+    function KV.Main:CheckSupportCompletion(frame)
+        if not IsValid(frame) then return end
+        local tgVisited = frame.tgBtn and frame.tgBtn.visited
+        local dcVisited = frame.dcBtn and frame.dcBtn.visited
+
+        if tgVisited and dcVisited then
+            KV.Config:Set("support_done", true)
+            if IsValid(frame.statusLabel) then
+                frame.statusLabel:SetText("✅ Доступ открыт! ❤️")
+                frame.statusLabel:SetTextColor(Color(100, 255, 150))
+            end
+            if IsValid(frame.tgBtn) then frame.tgBtn:SetVisible(false) end
+            if IsValid(frame.dcBtn) then frame.dcBtn:SetVisible(false) end
+
+            local continueBtn = vgui.Create("DButton", frame)
+            continueBtn:SetPos(120, 190)
+            continueBtn:SetSize(180, 32)
+            continueBtn:SetText("🚀 Продолжить")
+            continueBtn:SetFont(KV.Config:Get("font", "DermaDefault"))
+            continueBtn:SetTextColor(Color(200, 200, 220))
+            continueBtn.Paint = function(self, w, h)
+                draw.RoundedBox(10, 0, 0, w, h, Color(80, 40, 120, 200))
+            end
+            continueBtn.DoClick = function()
+                if IsValid(frame) then
+                    frame:Close()
+                end
+                KV.Audio:PlayClick()
+                timer.Remove("KV_SupportCheck")
+            end
+            frame.continueBtn = continueBtn
+
+            frame.OnClose = nil
+            KV.Config:Set("support_shown", false)
+            KV.Config:ApplyAll()
+            LocalPlayer():ChatPrint("[KV] 💖 Спасибо!")
+        else
+            local status = "⏳ "
+            status = status .. (tgVisited and "✅ Telegram " or "⬜ Telegram ")
+            status = status .. (dcVisited and "✅ Discord" or "⬜ Discord")
+            if IsValid(frame.statusLabel) then
+                frame.statusLabel:SetText(status)
+            end
+        end
+    end
+
+    -- =====================================================
+    -- БЛОК 13: ВАТЕРМАРК
+    -- =====================================================
+    hook.Add("PostDrawHUD", "KV_Watermark", function()
+        if not KV.Config:Get("enabled", true) then return end
+        local w, h = ScrW(), ScrH()
+        local text = "by kulturniy :3"
+        local font = "DermaDefaultSmall"
+        surface.SetFont(font)
+        local tw, th = surface.GetTextSize(text)
+        local x = w - tw - 16
+        local y = h - th - 16
+
+        surface.SetTextColor(0, 0, 0, 150)
+        surface.SetTextPos(x + 2, y + 2)
+        surface.DrawText(text)
+
+        local accentR = KV.Config:Get("color_accent_r", 160)
+        local accentG = KV.Config:Get("color_accent_g", 80)
+        local accentB = KV.Config:Get("color_accent_b", 200)
+        surface.SetTextColor(accentR, accentG, accentB, 180)
+        surface.SetTextPos(x, y)
+        surface.DrawText(text)
+    end)
+
+    -- =====================================================
+    -- БЛОК 14: ЗАПУСК
+    -- =====================================================
+
+    hook.Add("KeyPress", "KV_OpenCustom", function(ply, key)
+        if key == KEY_INSERT then
+            if isMinimized then
+                KV.Main:RestoreFromMinimized()
+            elseif IsValid(menuFrame) then
+                menuFrame:Close()
+                menuFrame = nil
+            else
+                KV.Main:OpenCustomWindow()
+                KV.Audio:PlayClick()
+            end
+        end
+    end)
+
+    timer.Simple(1, function()
+        LocalPlayer():ChatPrint("[KV] 🌸 KULTURNIY.VISUAL v18.0 загружен! Нажми INSERT.")
+        KV.Config:ApplyAll()
+        KV.Main:ShowSupport()
+    end)
+
+    timer.Simple(1.5, function()
+        if KV.Config:Get("fps_unlock", false) then
+            local limit = KV.Config:Get("fps_limit", 0)
+            RunConsoleCommand("fps_max", tostring(limit))
+        end
+    end)
+
+    print("[KV] 🌸 KULTURNIY.VISUAL v18.0 — Абсолютная версия с 30+ темами и максимальной защитой")
+
+end</pre>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer">
+        <div class="info">
+            <span class="badge green">● v18.0</span>
+            <span class="badge pink">🌸 KULTURNIY</span>
+            <span class="dot">·</span>
+            <span>32 темы · Скины на всё оружие</span>
+        </div>
+        <span style="font-size:12px;color:#4a3a5a;">~ 650 строк</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const codeBlock = document.getElementById('codeBlock');
+        const copyBtn = document.getElementById('copyBtn');
+
+        copyBtn.addEventListener('click', async function() {
+            const text = codeBlock.textContent;
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtn.classList.add('copied');
+                copyBtn.innerHTML = '<span>✅</span> Скопировано!';
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.innerHTML = '<span>📋</span> Копировать код';
+                }, 2500);
+            } catch (_) {
+                // fallback
+                const range = document.createRange();
+                range.selectNode(codeBlock);
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+                document.execCommand('copy');
+                window.getSelection().removeAllRanges();
+                copyBtn.classList.add('copied');
+                copyBtn.innerHTML = '<span>✅</span> Скопировано!';
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.innerHTML = '<span>📋</span> Копировать код';
+                }, 2500);
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
